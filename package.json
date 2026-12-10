@@ -1,0 +1,13 @@
+{
+  "name": "jcchelper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "data:sync": "node scripts/sync-catalog.mjs",
+    "build:html": "node scripts/build-html.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e15">
+  <meta name="description" content="使用金铲铲之战国服资料库搭配阵容、摆放站位、计算羁绊和配置装备。">
+  <title>jcchelper</title>
+  <link rel="icon" type="image/png" href="/assets/jcchelper-logo.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="topbar wrap">
+      <a class="brand" href="#" aria-label="铲铲战术台首页"><img class="brand-mark" src="/assets/jcchelper-logo.png" alt="" width="40" height="40"><span><strong>铲铲战术台</strong><small>JCC TACTICS</small></span></a>
+      <nav aria-label="主导航">
+        <button class="nav-tab current" id="nav-home" data-action="home" aria-current="page"><span data-icon="folder"></span>我的阵容</button>
+        <button class="nav-tab" id="nav-board" data-action="editor"><span data-icon="grid"></span>阵容编辑</button>
+        <button class="nav-tab" data-action="version"><span data-icon="database"></span>版本资料</button>
+      </nav>
+      <button class="patch-status" data-action="version" title="查看数据来源与同步状态"><span id="status-dot" class="status-dot"></span><span id="patch-label">读取国服数据</span><span data-icon="chevron-down"></span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="home-screen">
+    <section class="season-banner" aria-labelledby="page-title">
+      <div class="banner-copy">
+        <div class="season-chip"><span data-icon="spark"></span><span id="season-label">金铲铲之战 · 国服</span></div>
+        <h1 id="page-title">阵容<span>模拟器</span></h1>
+        <p>规划站位、搭配装备，实时查看阵容羁绊。</p>
+      </div>
+      <div class="banner-meta">
+        <div class="version-display" id="banner-patch"></div>
+        <span id="banner-release"></span>
+      </div>
+    </section>
+    <section class="lineup-collection" aria-labelledby="collection-title">
+      <div class="collection-header">
+        <div class="collection-title"><h2 id="collection-title">我的阵容</h2><span class="counter" id="saved-count"></span></div>
+        <div class="actions collection-actions">
+          <button class="button" data-action="project"><span data-icon="folder"></span>数据文件夹</button>
+          <button class="button" data-action="import"><span data-icon="layers"></span>导入阵容</button>
+          <button class="button primary" data-action="new"><span data-icon="plus"></span>新建阵容</button>
+        </div>
+      </div>
+      <div class="collection-list" id="saved-list"></div>
+    </section>
+    </div>
+    <div id="editor-screen" data-mode="edit" hidden>
+      <section class="lineup-toolbar" aria-label="阵容管理">
+        <div class="lineup-heading">
+          <button class="icon-button back-button" data-action="home" aria-label="返回我的阵容" title="返回我的阵容"><span data-icon="arrow"></span></button>
+          <label for="lineup-name" data-edit-only><span>阵容编辑</span><span class="name-field"><input id="lineup-name" maxlength="36" placeholder="未命名阵容" autocomplete="off"><span data-icon="pencil"></span></span></label>
+          <div class="detail-heading" data-detail-only><span>阵容详情</span><h1 id="detail-lineup-name"></h1></div>
+        </div>
+        <div class="actions editor-actions">
+          <button class="button" data-action="import" data-edit-only aria-label="导入阵容" title="导入阵容"><span data-icon="download"></span><span class="action-label">导入</span></button>
+          <button class="button" data-action="clear" data-edit-only aria-label="清空当前阶段" title="清空当前阶段"><span data-icon="trash"></span><span class="action-label">清空</span></button>
+          <button class="button" data-action="share" aria-label="分享阵容" title="分享阵容"><span data-icon="share"></span><span class="action-label">分享</span></button>
+          <button class="button primary" data-action="save" data-edit-only aria-label="保存阵容" title="保存阵容"><span data-icon="bookmark"></span><span class="action-label">保存</span></button>
+          <button class="button primary" data-action="edit-preview" data-detail-only><span data-icon="pencil"></span>编辑阵容</button>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel library" data-edit-only aria-labelledby="library-name">
+          <div class="library-tabs" aria-label="图鉴类型">
+            <button type="button" data-library="heroes" class="active" aria-pressed="true"><span data-icon="sword"></span>弈子</button>
+            <button type="button" data-library="items" aria-pressed="false"><span data-icon="layers"></span>装备</button>
+          </div>
+          <div class="library-main">
+            <div class="library-toolbar">
+              <button class="button library-filter-button" data-action="filters" aria-label="筛选图鉴" aria-controls="filter-dropdown" aria-expanded="false"><span data-icon="filter"></span><span id="filter-label">筛选</span></button>
+              <button class="icon-button" data-action="sort-heroes" aria-label="切换费用排序" title="切换费用排序"><span data-icon="sort"></span></button>
+              <label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索弈子" aria-label="搜索图鉴" autocomplete="off"></label>
+            </div>
+            <div class="library-label"><h2 id="library-name">弈子图鉴</h2><span id="library-count" class="counter"></span></div>
+            <div id="library-grid" class="library-grid"></div>
+          </div>
+        </section>
+        <div class="editor-arena">
+          <section class="panel board-panel" aria-labelledby="board-title">
+            <div class="stage-bar">
+              <div class="phase-tabs" role="group" aria-label="阵容阶段" id="phase-tabs"></div>
+              <button class="button notes-button" data-action="notes" aria-label="运营思路" title="运营思路"><span data-icon="pencil"></span><span>运营思路</span></button>
+            </div>
+            <div class="panel-heading board-heading">
+              <div class="board-heading-label"><h2 id="board-title"><span class="heading-icon" data-icon="hex"></span>阵容棋盘</h2><span id="unit-count" class="counter"></span></div>
+              <div class="board-tools" data-edit-only>
+                <label class="level-control" for="level">人口 <select id="level" aria-label="上阵人口"></select></label>
+                <button class="icon-button" data-action="undo" title="撤销上一步" aria-label="撤销上一步"><span data-icon="undo"></span></button>
+                <button class="icon-button" data-action="flip" title="左右镜像" aria-label="左右镜像"><span data-icon="swap"></span></button>
+              </div>
+            </div>
+            <div id="board" class="board"></div>
+            <div class="board-footer"><span><span data-icon="cursor"></span>点击弈子查看详情，拖动调整站位</span></div>
+          </section>
+          <aside class="panel trait-panel" aria-labelledby="traits-title">
+            <div class="panel-heading"><h2 id="traits-title"><span class="heading-icon" data-icon="chain"></span>阵容羁绊</h2><span class="counter" id="trait-count"></span></div>
+            <div id="trait-list" class="trait-list" tabindex="0" role="region" aria-labelledby="traits-title"></div>
+          </aside>
+          <section class="panel priority-panel" aria-labelledby="priority-title" hidden>
+            <div class="panel-heading"><h2 id="priority-title"><span class="heading-icon" data-icon="layers"></span>优先装备</h2></div>
+            <div class="priority-items" id="priority-items"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <footer class="page-footer"><span>铲铲战术台 · 金铲铲之战阵容工具</span><button class="text-button" data-action="version"><span data-icon="database"></span>版本与数据来源</button></footer>
+  </main>
+  <aside id="unit-popover" class="unit-popover" aria-labelledby="unit-popover-name" hidden></aside>
+  <aside id="info-popover" class="unit-popover info-popover" aria-labelledby="info-popover-name" hidden></aside>
+  <section id="filter-dropdown" class="filter-dropdown" aria-label="图鉴筛选" hidden>
+    <div class="filter-dropdown-header"><strong>图鉴筛选</strong><button type="button" class="text-button" data-action="reset-filters">重置</button></div>
+    <div id="filter-options"></div>
+  </section>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><button class="icon-button" type="button" data-action="close" title="关闭" aria-label="关闭"><span data-icon="close"></span></button></div><div id="dialog-content" class="dialog-content"></div><div class="dialog-feedback" role="status" aria-live="polite"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript>阵容模拟器需要启用 JavaScript。</noscript>
+</body>
+</html>

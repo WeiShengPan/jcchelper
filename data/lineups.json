@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "lineups": [
+    {
+      "id": "2ab122b308d4d603a5b92684",
+      "lineup": {
+        "name": "未命名阵容",
+        "board": [
+          null,
+          null,
+          null,
+          {
+            "hero": "11550",
+            "stars": 1,
+            "items": []
+          },
+          {
+            "hero": "12550",
+            "stars": 1,
+            "items": []
+          },
+          null,
+          null,
+          null,
+          null,
+          {
+            "hero": "13565",
+            "stars": 1,
+            "items": []
+          },
+          {
+            "hero": "15554",
+            "stars": 1,
+            "items": []
+          },
+          {
+            "hero": "14562",
+            "stars": 1,
+            "items": []
+          },
+          null,
+          null,
+          null,
+          null,
+          null,
+          {
+            "hero": "13553",
+            "stars": 1,
+            "items": []
+          },
+          null,
+          null,
+          null,
+          {
+            "hero": "11562",
+            "stars": 1,
+            "items": [
+              "2001"
+            ]
+          },
+          {
+            "hero": "14552",
+            "stars": 1,
+            "items": []
+          },
+          null,
+          null,
+          null,
+          {
+            "hero": "14557",
+            "stars": 1,
+            "items": []
+          },
+          {
+            "hero": "12560",
+            "stars": 1,
+            "items": []
+          }
+        ],
+        "level": 10,
+        "stages": {},
+        "priority": [],
+        "notes": ""
+      },
+      "season": "19_S20",
+      "label": "S19 19.1",
+      "updatedAt": "2026-12-08T01:01:22.575Z"
+    }
+  ],
+  "deleted": []
+}
